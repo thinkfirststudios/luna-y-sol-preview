@@ -171,8 +171,9 @@ p { margin: 0; text-wrap: pretty; }
 .duo { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
 .duo-photo { position: relative; }
 .duo-photo img { position: absolute; inset: 0; }
-.duo-photo--left img { object-position: 50% 42%; }
-.duo-photo--right img { object-position: 44% 22%; }
+/* Faces sit in the upper half: the left photo is landscape, so it zooms from the bottom edge to trim wall above her */
+.duo-photo--left img { --zoom: 1.24; object-position: 50% 42%; transform-origin: 48% 100%; }
+.duo-photo--right img { object-position: 44% 44%; }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(65, 51, 40, 0) 0%, rgba(65, 51, 40, .05) 40%, rgba(65, 51, 40, .62) 68%, rgba(65, 51, 40, .92) 100%);
@@ -185,7 +186,7 @@ p { margin: 0; text-wrap: pretty; }
 .duo-call { font-size: 17px; color: rgba(246, 240, 225, .88); }
 .duo-call a { color: var(--wall-light); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .3em; }
 @media (max-width: 760px) {
-  .duo-photo--left img { object-position: 44% 45%; }
+  .duo-photo--left img { --zoom: 1; object-position: 44% 45%; }
   .duo-photo--right img { object-position: 50% 30%; }
   .duo-copy { padding-bottom: 28px; }
   .duo-actions { gap: 12px; }
@@ -404,10 +405,22 @@ h3 { font-size: clamp(22px, .5vw + 18px, 28px); line-height: 1.12; letter-spacin
 @media (max-width: 480px) { .book-choice { flex-direction: column; align-items: flex-start; gap: 6px; } }
 
 /* ============ Motion ============ */
+/* Headings: words rise out of a blur one after another (21st.dev TextReveal "fade-in-blur", per word) */
+.tr-word { display: inline-block; white-space: pre; }
+.js-reveal .tr .tr-word {
+  opacity: 0; filter: blur(12px); transform: translateY(20px);
+  transition: opacity .3s ease-out, filter .3s ease-out, transform .3s ease-out;
+  transition-delay: calc(var(--i, 0) * 42ms + var(--tr-delay, 0ms));
+}
+.js-reveal .tr.tr-on .tr-word { opacity: 1; filter: none; transform: none; }
+.duo-tag { --tr-delay: 220ms; }
+/* Footer: columns settle in from a soft blur, staggered (21st.dev footer motion, rebuilt in CSS) */
+.js-reveal [data-footer-reveal] { opacity: 0; transform: translateY(-8px); filter: blur(4px); transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); transition-delay: var(--d, 0ms); }
+.js-reveal [data-footer-reveal].is-in { opacity: 1; transform: none; filter: none; }
 .js-reveal [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0ms); }
 .js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js-reveal [data-reveal] { opacity: 1; transform: none; }
+  .js-reveal [data-reveal], .js-reveal [data-footer-reveal], .js-reveal .tr .tr-word { opacity: 1; transform: none; filter: none; }
 }

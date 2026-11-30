@@ -111,5 +111,53 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(el => io.observe(el));
+
+    // Footer columns: own observer with no bottom margin, so the last row still fires at the very bottom of the page
+    const footerIo = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        footerIo.unobserve(en.target);
+      });
+    }, { threshold: 0 });
+    document.querySelectorAll('[data-footer-reveal]').forEach(el => footerIo.observe(el));
+
+    // Headings: word-by-word "fade-in-blur" reveal (21st.dev TextReveal, rebuilt without React).
+    // Screen readers get the whole heading from a visually hidden copy; the animated words are aria-hidden.
+    const splitWords = el => {
+      if ([...el.childNodes].some(n => n.nodeType !== 3)) return false; // plain-text headings only
+      const text = el.textContent;
+      const parts = text.split(/([ \t\n]+)/); // keeps non-breaking spaces inside their word
+      let i = 0;
+      el.textContent = '';
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = text.trim();
+      el.appendChild(sr);
+      parts.forEach(part => {
+        if (!part) return;
+        if (/^[ \t\n]+$/.test(part)) { el.appendChild(document.createTextNode(' ')); return; }
+        const w = document.createElement('span');
+        w.className = 'tr-word';
+        w.setAttribute('aria-hidden', 'true');
+        w.style.setProperty('--i', i++);
+        w.textContent = part;
+        el.appendChild(w);
+      });
+      el.classList.add('tr');
+      return true;
+    };
+    const heads = [...document.querySelectorAll('.duo-name, .duo-tag, .h2, .page-h1, .closing h2, .visit-h3')].filter(splitWords);
+    const heroHeads = heads.filter(h => h.closest('.hero'));
+    const headIo = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('tr-on');
+        headIo.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.2 });
+    heads.filter(h => !heroHeads.includes(h)).forEach(h => headIo.observe(h));
+    const playHero = () => requestAnimationFrame(() => heroHeads.forEach(h => h.classList.add('tr-on')));
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(playHero);
   }
 });
