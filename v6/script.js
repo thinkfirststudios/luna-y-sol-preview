@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const playHero = () => requestAnimationFrame(() => heroHeads.forEach(h => h.classList.add('tr-on')));
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(playHero);
 
-    // Hero tagline: a band of gold sweeps left to right and leaves the line behind it
+    // Hero tagline: a band of gold shimmers left to right across the line (the line is visible from the first frame)
     // (21st.dev DiaText, rebuilt without React; brand gold and warm white instead of its rainbow).
     const tag = document.querySelector('.duo-tag');
     if (tag) {
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const a = pos - HALF, b = pos + HALF, stops = [];
         if (a > 0) stops.push(`${end} 0%`, `${end} ${a.toFixed(2)}%`);
         BAND.forEach((c, i) => stops.push(`${c} ${(a + (i / (BAND.length - 1)) * HALF * 2).toFixed(2)}%`));
-        if (b < 100) stops.push(`transparent ${b.toFixed(2)}%`, 'transparent 100%');
+        if (b < 100) stops.push(`${end} ${b.toFixed(2)}%`, `${end} 100%`); // text stays visible ahead of the band: no empty gap
         return `linear-gradient(90deg, ${stops.join(', ')})`;
       };
       const paint = pos => {
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         requestAnimationFrame(step);
       };
-      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(sweep, 1000)); // after the name has landed, with a short beat
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(sweep, 250)); // shimmer passes over text that is already showing
     }
   }
 });
