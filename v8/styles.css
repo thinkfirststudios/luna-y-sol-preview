@@ -5,7 +5,8 @@
 :root {
   /* Four colors only, built from the gold Luna y Sol sign (see style.md). No green, ever. */
   --white: #FAF7F2;
-  --gold: #B8934A;
+  --gold: #F2B13C;        /* sun gold (Dec 1, replaces the muddy #B8934A) */
+  --gold-hover: #E39E1F;  /* buttons on hover */
   --ink: #1D1A17;
   --muted: #5E5750;
 
@@ -84,7 +85,7 @@ p { margin: 0; text-wrap: pretty; }
   transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
 }
 .btn-gold { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-.btn-gold:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.btn-gold:hover { background: var(--gold-hover); color: var(--ink); border-color: var(--gold-hover); }
 .btn-line { border-color: var(--ink); color: var(--ink); background: transparent; }
 .btn-line:hover { background: var(--ink); color: var(--white); }
 .btn-sm { padding: 14px 22px; min-height: 48px; font-size: 16px; }
@@ -451,7 +452,7 @@ h3 { font-size: clamp(22px, .5vw + 18px, 28px); line-height: 1.12; letter-spacin
 .dia .dia-part { color: transparent; -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat;
   padding: .15em .2em; margin: -.15em -.2em; } /* room for letters that overhang their box (the final full stop), so nothing is cut mid-sweep */
 /* Footer: columns settle in from a soft blur, staggered (21st.dev footer motion, rebuilt in CSS) */
-.js-reveal [data-footer-reveal] { opacity: 0; transform: translateY(-8px); filter: blur(4px); transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); transition-delay: var(--d, 0ms); }
+.js-reveal [data-footer-reveal] { opacity: 0; transform: translateY(-24px); filter: blur(8px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--d, 0ms) * 1.6); }
 .js-reveal [data-footer-reveal].is-in { opacity: 1; transform: none; filter: none; }
 .js-reveal [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0ms); }
 .js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
@@ -485,3 +486,34 @@ h3, .svc-card .svc-title { font-size: clamp(24px, .8vw + 18px, 32px); line-heigh
 .book-dialog h2 { font-weight: 400; letter-spacing: .01em; }
 @media (max-width: 1120px) { .wordmark { font-size: 38px; } }
 @media (max-width: 600px) { .wordmark { font-size: 34px; } }
+
+/* ============ v8 hero (Dec 1): caps + tucked script, bottom-left over a stronger gradient ============
+   No giant script name (the nav carries the logo). "CURLS ARE OUR" in Anton above the hero-size H2s, "obsession." in the
+   sign script in sun gold underneath, same tuck as the section headings. The block sits on the left photo, below the faces,
+   never across the seam between the two photos. */
+.hero::after {
+  background:
+    linear-gradient(to bottom, rgba(29, 26, 23, 0) 0%, rgba(29, 26, 23, 0) 38%, rgba(29, 26, 23, .55) 62%, rgba(29, 26, 23, .92) 100%),
+    linear-gradient(to right, rgba(29, 26, 23, .35) 0%, rgba(29, 26, 23, 0) 50%);
+}
+.hero .duo-copy {
+  align-self: flex-start; text-align: left;
+  width: min(100%, 50vw - 24px);
+  padding: 0 0 clamp(28px, 6vh, 88px) clamp(20px, 6vw, 160px);
+}
+.hero-h1 {
+  font-family: var(--f-display); font-weight: 400; text-transform: uppercase; color: var(--white);
+  font-size: clamp(52px, min(6.6vw, 10.5svh), 156px); line-height: .92; letter-spacing: .005em; text-wrap: balance;
+}
+.hero-h1 .script { font-size: 1.08em; margin-top: -.16em; }
+.hero .duo-actions { align-items: flex-start; margin-top: clamp(20px, 3vh, 32px); }
+.hero-h1:not(.dia) .gold-word { text-shadow: 0 0 16px rgba(0, 0, 0, .55), 0 0 4px rgba(0, 0, 0, .4); }
+/* During the sweep the script line keeps its own line and its tuck (the .dia padding trick would otherwise move it) */
+.dia-part.script { display: block; }
+.dia .dia-part.script { padding: .15em .2em .15em .24em; margin: -.31em -.2em -.15em -.2em; }
+@media (max-width: 760px) {
+  .hero .duo-copy { width: 100%; padding: 0 20px 28px; }
+  .hero-h1 { font-size: clamp(40px, 11.5vw, 58px); }
+  .hero .duo-actions { align-items: stretch; margin-top: 16px; }
+  .hero .duo-actions .btn { width: 100%; max-width: 340px; }
+}
