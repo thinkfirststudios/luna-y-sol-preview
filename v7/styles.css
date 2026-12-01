@@ -6,7 +6,8 @@
   /* v7: the Netlify version's palette (lunaysolla.netlify.app :root), measured Dec 1 */
   --white: #FDF9F4;   /* warm white: page */
   --blush: #F0E2CE;   /* review cards */
-  --terra: #C4714A;   /* terracotta: buttons (umber text, 4.5:1), links, stars */
+  --terra: #C4714A;   /* terracotta: links, stars */
+  --terra-btn: #AD5E38; /* terracotta one step deeper: buttons with warm white text (4.5:1; Netlify's #C4714A is only 3.5:1) */
   --clay: #C9956A;    /* key words and labels on dark (6.2:1 on umber) */
   --ink: #2E1C10;     /* umber: text, hero and closing overlays */
   --muted: #5C3D26;   /* umber-mid: muted text (9.3:1) */
@@ -86,7 +87,7 @@ p { margin: 0; text-wrap: pretty; }
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
 }
-.btn-gold { background: var(--terra); color: var(--ink); border-color: var(--terra); }
+.btn-gold { background: var(--terra-btn); color: var(--white); border-color: var(--terra-btn); }
 .btn-gold:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .btn-line { border-color: var(--ink); color: var(--ink); background: transparent; }
 .btn-line:hover { background: var(--ink); color: var(--white); }
