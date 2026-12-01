@@ -60,15 +60,6 @@
       </div>
     </section>
 
-    <!-- 2. Yelp line: SS review line under the hero -->
-    <section class="yelp-line" aria-label="What clients say on Yelp">
-      <div class="wrap" data-reveal>
-        <p class="yelp-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-        <p class="yelp-quote">Best haircut I've ever gotten. Hector completely transformed my hair and brought back my curl&nbsp;pattern.</p>
-        <p class="yelp-by"><strong>Kiley S.</strong> <span>One of 30+ five-star reviews <span class="nowrap">on Yelp</span></span></p>
-      </div>
-    </section>
-
     <!-- 3. Services: SS photo service cards, 3 across; heading and one intro line on top -->
     <section class="section" aria-labelledby="svc-title">
       <div class="wrap">
@@ -144,10 +135,15 @@
     <!-- 6. Reviews: SS review cards (stars, quote, name, service) in a slow marquee -->
     <section class="section" aria-labelledby="reviews-title">
       <div class="wrap">
-        <h2 class="h2 sec-head" id="reviews-title" data-reveal>Raves from the&nbsp;chair.</h2>
+        <h2 class="h2 sec-head" id="reviews-title" data-reveal>What clients&nbsp;say.</h2>
         <!-- Review marquee (21st.dev testimonial marquee, rebuilt in CSS): JS adds hidden copies for the loop; static grid without JS or with reduced motion -->
         <div class="marquee" data-marquee data-reveal>
           <ul class="marquee-track">
+            <li class="review-card">
+              <p class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+              <p class="review-text">Best haircut I've ever gotten. Hector completely transformed my hair and brought back my curl&nbsp;pattern.</p>
+              <p class="review-by"><strong>Kiley S.</strong><span class="meta">Curly cut with Hector</span></p>
+            </li>
             <li class="review-card">
               <p class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
               <p class="review-text">After years of choppy, uneven cuts at other salons, I finally tried a curly dry cut. Hector listened and gave me the shape I'd wanted for&nbsp;years.</p>
