@@ -149,13 +149,13 @@ document.addEventListener('DOMContentLoaded', () => {
     items.forEach(el => io.observe(el));
 
     // Footer columns: own observer with no bottom margin, so the last row still fires at the very bottom of the page
+    // Plays when a quarter of each piece is on screen, and again every time you scroll back down to it
     const footerIo = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('is-in');
-        footerIo.unobserve(en.target);
+        if (en.isIntersecting) en.target.classList.add('is-in');
+        else if (en.boundingClientRect.top > 0) en.target.classList.remove('is-in');
       });
-    }, { threshold: 0 });
+    }, { threshold: 0.25 });
     document.querySelectorAll('[data-footer-reveal]').forEach(el => footerIo.observe(el));
 
     // Review marquee: copy the cards once (hidden from screen readers) so the row loops seamlessly
