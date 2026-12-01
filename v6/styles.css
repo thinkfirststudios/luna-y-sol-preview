@@ -3,10 +3,9 @@
    Spec: ../references/style.md */
 
 :root {
-  /* Five colors only, built from the gold Luna y Sol sign (see style.md) */
+  /* Four colors only, built from the gold Luna y Sol sign (see style.md). No green, ever. */
   --white: #FAF7F2;
   --gold: #B8934A;
-  --green: #23372B;
   --ink: #1D1A17;
   --muted: #5E5750;
 
@@ -313,14 +312,16 @@ h3 { font-size: clamp(22px, .5vw + 18px, 28px); line-height: 1.12; letter-spacin
 .page-h1 { font-size: clamp(38px, 2.8vw + 18px, 64px); line-height: 1.02; letter-spacing: -0.03em; }
 
 /* ============ 9. Closing band (CV full-width band, over the real sign wall) ============ */
-.closing { position: relative; overflow: hidden; background: var(--green); color: var(--white); padding: 120px 0; }
+.closing { position: relative; overflow: hidden; background: var(--ink); color: var(--white); padding: 120px 0; }
 .closing-photo { position: absolute; inset: 0; }
 .closing-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 28%; filter: var(--grade); }
 .closing::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to right, rgba(35, 55, 43, .92) 0%, rgba(35, 55, 43, .8) 45%, rgba(35, 55, 43, .3) 100%);
+  /* Neutral black, 65% behind the text easing to 55%, so the photo keeps its own color and the gold sign shows */
+  background: linear-gradient(to right, rgba(0, 0, 0, .65) 0%, rgba(0, 0, 0, .62) 45%, rgba(0, 0, 0, .55) 100%);
 }
 .closing-inner { position: relative; z-index: 1; }
+.closing .gold-word { text-shadow: 0 0 18px rgba(0, 0, 0, .75), 0 0 8px rgba(0, 0, 0, .55); } /* keeps gold over the lit wall at 3:1+ on phones */
 .closing h2 { font-size: clamp(36px, 3.4vw + 14px, 72px); line-height: 1; letter-spacing: -0.03em; max-width: 11em; }
 .closing-sub { margin-top: 18px; font-size: 21px; line-height: 1.5; color: rgba(250, 247, 242, .9); }
 .closing .btn { margin-top: 32px; }
@@ -328,10 +329,10 @@ h3 { font-size: clamp(22px, .5vw + 18px, 28px); line-height: 1.12; letter-spacin
 .closing-call a { color: var(--white); font-weight: 600; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .3em; }
 
 /* ============ 10. Footer (SS footer; the only solid dark area) ============ */
-.site-footer { background: var(--green); color: var(--white); padding: 48px 0 28px; }
+.site-footer { background: var(--ink); color: var(--white); padding: 48px 0 28px; }
 .footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: start; }
 .footer-contact { display: flex; flex-direction: column; gap: 16px; font-size: 16px; color: rgba(250, 247, 242, .88); }
-.footer-contact .meta, .footer-links .meta { color: rgba(250, 247, 242, .7); margin-bottom: 2px; }
+.footer-contact .meta, .footer-links .meta { color: var(--gold); margin-bottom: 2px; }
 .footer-contact a { color: var(--white); font-weight: 600; text-decoration: none; }
 .footer-contact a:hover, .footer-links a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .25em; }
 .footer-brand { text-align: center; }
@@ -392,7 +393,7 @@ h3 { font-size: clamp(22px, .5vw + 18px, 28px); line-height: 1.12; letter-spacin
   .visit-actions .btn { flex: 1 1 auto; }
   /* Closing */
   .closing { padding: 72px 0; }
-  .closing::after { background: rgba(35, 55, 43, .84); }
+  .closing::after { background: rgba(0, 0, 0, .65); }
   .closing-sub { font-size: 18px; }
   /* Footer */
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
