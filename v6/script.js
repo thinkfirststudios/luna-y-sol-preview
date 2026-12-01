@@ -100,6 +100,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (a.getAttribute('href') === file) a.setAttribute('aria-current', 'page');
   });
 
+  // Slide tabs: a dark block follows the hovered or focused nav link and returns to the current page
+  const navList = document.querySelector('.main-nav ul');
+  if (navList) {
+    const cursor = document.createElement('li');
+    cursor.className = 'nav-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    navList.appendChild(cursor);
+    const links = [...navList.querySelectorAll('a')];
+    const current = links.find(a => a.getAttribute('aria-current') === 'page') || null;
+    const moveTo = a => {
+      links.forEach(l => l.classList.toggle('is-under', l === a));
+      if (!a) { cursor.style.opacity = '0'; return; }
+      const li = a.parentElement;
+      cursor.style.width = `${li.offsetWidth}px`;
+      cursor.style.transform = `translateX(${li.offsetLeft}px)`;
+      cursor.style.opacity = '1';
+    };
+    links.forEach(a => {
+      a.addEventListener('mouseenter', () => moveTo(a));
+      a.addEventListener('focus', () => moveTo(a));
+    });
+    navList.addEventListener('mouseleave', () => moveTo(current));
+    navList.addEventListener('focusout', e => { if (!navList.contains(e.relatedTarget)) moveTo(current); });
+    const place = () => {
+      cursor.classList.add('no-anim');
+      moveTo(current);
+      void cursor.offsetWidth;
+      cursor.classList.remove('no-anim');
+    };
+    place();
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(place);
+    window.addEventListener('resize', place);
+  }
+
   // Gentle fade-ups (off for reduced motion, handled in CSS too)
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = document.querySelectorAll('[data-reveal]');
