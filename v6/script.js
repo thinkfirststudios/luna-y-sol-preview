@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
       el.classList.add('tr');
       return true;
     };
-    const heads = [...document.querySelectorAll('.duo-name, .duo-tag, .h2, .page-h1, .closing h2, .visit-h3')].filter(splitWords);
+    const heads = [...document.querySelectorAll('.duo-name, .h2, .page-h1, .closing h2, .visit-h3')].filter(splitWords);
     const heroHeads = heads.filter(h => h.closest('.hero'));
     const headIo = new IntersectionObserver(entries => {
       entries.forEach(en => {
@@ -202,5 +202,58 @@ document.addEventListener('DOMContentLoaded', () => {
     heads.filter(h => !heroHeads.includes(h)).forEach(h => headIo.observe(h));
     const playHero = () => requestAnimationFrame(() => heroHeads.forEach(h => h.classList.add('tr-on')));
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(playHero);
+
+    // Hero tagline: a band of gold sweeps left to right and leaves the line behind it
+    // (21st.dev DiaText, rebuilt without React; brand gold and warm white instead of its rainbow).
+    const tag = document.querySelector('.duo-tag');
+    if (tag) {
+      const root = getComputedStyle(document.documentElement);
+      const WHITE = root.getPropertyValue('--white').trim(), GOLD = root.getPropertyValue('--gold').trim();
+      const BAND = [GOLD, WHITE, GOLD], HALF = 17;
+      const parts = [];
+      [...tag.childNodes].forEach(n => {
+        let el = n;
+        if (n.nodeType === 3) {
+          if (!n.textContent.trim()) return;
+          el = document.createElement('span');
+          el.textContent = n.textContent;
+          n.replaceWith(el);
+        }
+        el.classList.add('dia-part');
+        el.dataset.end = el.classList.contains('gold-word') ? GOLD : WHITE;
+        parts.push(el);
+      });
+      const gradient = (pos, end) => {
+        const a = pos - HALF, b = pos + HALF, stops = [];
+        if (a > 0) stops.push(`${end} 0%`, `${end} ${a.toFixed(2)}%`);
+        BAND.forEach((c, i) => stops.push(`${c} ${(a + (i / (BAND.length - 1)) * HALF * 2).toFixed(2)}%`));
+        if (b < 100) stops.push(`transparent ${b.toFixed(2)}%`, 'transparent 100%');
+        return `linear-gradient(90deg, ${stops.join(', ')})`;
+      };
+      const paint = pos => {
+        const line = tag.getBoundingClientRect();
+        parts.forEach(p => {
+          const r = p.getBoundingClientRect();
+          p.style.backgroundSize = `${line.width}px 100%`;
+          p.style.backgroundPosition = `${line.left - r.left}px 0`;
+          p.style.backgroundImage = gradient(pos, p.dataset.end);
+        });
+      };
+      const ease = t => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+      tag.classList.add('dia');
+      paint(-HALF);
+      const sweep = () => {
+        const start = performance.now(), dur = 1500;
+        const step = now => {
+          const t = Math.min(1, (now - start) / dur);
+          paint(-HALF + ease(t) * (100 + 2 * HALF));
+          if (t < 1) return requestAnimationFrame(step);
+          tag.classList.remove('dia');
+          parts.forEach(p => { p.style.backgroundImage = ''; });
+        };
+        requestAnimationFrame(step);
+      };
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(sweep, 450));
+    }
   }
 });
