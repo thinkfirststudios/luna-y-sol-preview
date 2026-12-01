@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         requestAnimationFrame(step);
       };
-      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(sweep, 450));
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(sweep, 1000)); // after the name has landed, with a short beat
     }
   }
 });
