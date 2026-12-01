@@ -431,7 +431,8 @@ h3 { font-size: clamp(22px, .5vw + 18px, 28px); line-height: 1.12; letter-spacin
 }
 .js-reveal .tr.tr-on .tr-word { opacity: 1; filter: none; transform: none; }
 .dia-part { display: inline-block; white-space: pre; }
-.dia .dia-part { color: transparent; -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat; }
+.dia .dia-part { color: transparent; -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat;
+  padding: .15em .2em; margin: -.15em -.2em; } /* room for letters that overhang their box (the final full stop), so nothing is cut mid-sweep */
 /* Footer: columns settle in from a soft blur, staggered (21st.dev footer motion, rebuilt in CSS) */
 .js-reveal [data-footer-reveal] { opacity: 0; transform: translateY(-8px); filter: blur(4px); transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); transition-delay: var(--d, 0ms); }
 .js-reveal [data-footer-reveal].is-in { opacity: 1; transform: none; filter: none; }
