@@ -480,40 +480,16 @@ h3, .svc-card .svc-title { font-size: clamp(24px, .8vw + 18px, 32px); line-heigh
 .c-title .h2 .script, .sec-head .h2 .script { margin-top: -.12em; }
 /* Wordmarks in the sign's script */
 .wordmark { font-family: var(--f-script); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 44px; line-height: 1; }
-.duo-name { font-family: var(--f-script); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.05; font-size: clamp(76px, min(11vw, 17svh), 300px); }
+.duo-name { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .9; font-size: clamp(56px, min(11vw, 13.5svh), 320px); }
 .footer-wordmark { font-family: var(--f-script); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(52px, 3vw + 20px, 72px); }
 .book-choice strong { letter-spacing: .02em; font-weight: 400; }
 .book-dialog h2 { font-weight: 400; letter-spacing: .01em; }
 @media (max-width: 1120px) { .wordmark { font-size: 38px; } }
 @media (max-width: 600px) { .wordmark { font-size: 34px; } }
 
-/* ============ v8 hero (Dec 1): caps + tucked script, bottom-left over a stronger gradient ============
-   No giant script name (the nav carries the logo). "CURLS ARE OUR" in Anton above the hero-size H2s, "obsession." in the
-   sign script in sun gold underneath, same tuck as the section headings. The block sits on the left photo, below the faces,
-   never across the seam between the two photos. */
-.hero::after {
-  background:
-    linear-gradient(to bottom, rgba(29, 26, 23, 0) 0%, rgba(29, 26, 23, 0) 38%, rgba(29, 26, 23, .55) 62%, rgba(29, 26, 23, .92) 100%),
-    linear-gradient(to right, rgba(29, 26, 23, .35) 0%, rgba(29, 26, 23, 0) 50%);
-}
-.hero .duo-copy {
-  align-self: flex-start; text-align: left;
-  width: min(100%, 50vw - 24px);
-  padding: 0 0 clamp(28px, 6vh, 88px) clamp(20px, 6vw, 160px);
-}
-.hero-h1 {
-  font-family: var(--f-display); font-weight: 400; text-transform: uppercase; color: var(--white);
-  font-size: clamp(52px, min(6.6vw, 10.5svh), 156px); line-height: .92; letter-spacing: .005em; text-wrap: balance;
-}
-.hero-h1 .script { font-size: 1.08em; margin-top: -.16em; }
-.hero .duo-actions { align-items: flex-start; margin-top: clamp(20px, 3vh, 32px); }
-.hero-h1:not(.dia) .gold-word { text-shadow: 0 0 16px rgba(0, 0, 0, .55), 0 0 4px rgba(0, 0, 0, .4); }
-/* During the sweep the script line keeps its own line and its tuck (the .dia padding trick would otherwise move it) */
-.dia-part.script { display: block; }
-.dia .dia-part.script { padding: .15em .2em .15em .24em; margin: -.31em -.2em -.15em -.2em; }
-@media (max-width: 760px) {
-  .hero .duo-copy { width: 100%; padding: 0 20px 28px; }
-  .hero-h1 { font-size: clamp(40px, 11.5vw, 58px); }
-  .hero .duo-actions { align-items: stretch; margin-top: 16px; }
-  .hero .duo-actions .btn { width: 100%; max-width: 340px; }
-}
+/* ============ v8 hero (Dec 1, Alex): v6's centered layout and copy in v8 type ============
+   Big "LUNA Y SOL" in Anton caps, then "CURLS ARE OUR" caps with "obsession." in the sign script in sun gold on the same line,
+   button and call line centered, low across both photos as on v6. */
+.duo-tag .tag-script { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 1.55em; line-height: .7; }
+.duo-tag:not(.dia) .gold-word { text-shadow: 0 0 14px rgba(0, 0, 0, .6), 0 0 4px rgba(0, 0, 0, .4); }
+@media (max-width: 760px) { .duo-name { font-size: clamp(52px, 15vw, 72px); } }

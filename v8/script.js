@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Hero tagline: a band of gold shimmers left to right across the line (the line is visible from the first frame)
     // (21st.dev DiaText, rebuilt without React; brand gold and warm white instead of its rainbow).
-    const tag = document.querySelector('.hero-h1');
+    const tag = document.querySelector('.duo-tag');
     if (tag) {
       const root = getComputedStyle(document.documentElement);
       const WHITE = root.getPropertyValue('--white').trim(), GOLD = root.getPropertyValue('--gold').trim();
