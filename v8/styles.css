@@ -490,6 +490,23 @@ h3, .svc-card .svc-title { font-size: clamp(24px, .8vw + 18px, 32px); line-heigh
 /* ============ v8 hero (Dec 1, Alex): v6's centered layout and copy in v8 type ============
    Big "Luna y Sol" in the sign script (the name only ever appears in the logo's script), then "CURLS ARE OUR" caps with "obsession." in the sign script in sun gold on the same line,
    button and call line centered, low across both photos as on v6. */
-.duo-tag .tag-script { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 1.55em; line-height: .7; }
 .duo-tag:not(.dia) .gold-word { text-shadow: 0 0 14px rgba(0, 0, 0, .6), 0 0 4px rgba(0, 0, 0, .4); }
 @media (max-width: 760px) { .duo-name { font-size: clamp(64px, 19vw, 84px); } }
+
+/* Tagline supports the wordmark instead of competing with it (Alex, Dec 1): one script in the hero (the name),
+   the line in the body sans, uppercase, medium, wide tracking, warm off-white with only "obsession." in sun gold.
+   The gap clears the descender of the script "y". */
+.hero .duo-tag {
+  display: block; margin-top: clamp(24px, 3vh, 32px);
+  font-family: var(--f-body); font-weight: 500; text-transform: uppercase; letter-spacing: .2em;
+  font-size: clamp(16px, .45vw + 13.5px, 22px); line-height: 1.4; color: var(--white);
+}
+@media (max-width: 760px) { .hero .duo-tag { font-size: 14px; letter-spacing: .16em; margin-top: 22px; } }
+/* The script's "y" tail hangs about 0.13em below its line box: room for it, so the 24 to 32px gap is measured from the tail */
+.hero .duo-name { padding-bottom: .14em; }
+/* Soft dark shade behind the text block only, so the warm white and gold small caps stay readable over both photos */
+.hero .duo-copy::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(1100px, 120%); height: 115%; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 60%, rgba(29, 26, 23, .55) 0%, rgba(29, 26, 23, .35) 55%, rgba(29, 26, 23, 0) 100%);
+}
