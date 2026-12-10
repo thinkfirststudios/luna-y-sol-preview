@@ -1,22 +1,22 @@
 /* Luna y Sol v6: script.js
 
    BOOKING LINKS: each stylist's Fresha page lives in BOOKING below.
-   - "Book with Hector/Sarah" buttons (data-stylist) go straight to that stylist.
+   - "Book with Sarah/Hector" buttons (data-stylist) go straight to that stylist. Sarah is listed first everywhere.
    - Every other "Book" button opens a chooser for the two.
    - Without JavaScript, general Book buttons fall back to the stylists page. */
 
 const BOOKING = {
-  hector: {
-    name: 'Hector',
-    role: 'Curl specialist',
-    best: 'Curly and wavy cuts, cut dry curl by curl',
-    url: 'https://www.fresha.com/a/hector-luna-y-sol-pasadena-300-east-colorado-blvd-unit-241-cbuogd77/all-offer?menu=true&pId=757938',
-  },
   sarah: {
     name: 'Sarah',
-    role: 'Cut and color specialist',
-    best: 'Cuts and lived-in color, like balayage and highlights',
+    role: 'Owner & curly hair specialist',
+    best: 'Curly hair and lived-in color, like balayage and highlights',
     url: 'https://www.fresha.com/a/sarah-luna-y-sol-pasadena-300-east-colorado-boulevard-unit-241-kzy2sj7s',
+  },
+  hector: {
+    name: 'Hector',
+    role: 'Curl specialist, dry cutting',
+    best: 'A dry cut, curl by curl, that brings your curl pattern back',
+    url: 'https://www.fresha.com/a/hector-luna-y-sol-pasadena-300-east-colorado-blvd-unit-241-cbuogd77/all-offer?menu=true&pId=757938',
   },
 };
 
