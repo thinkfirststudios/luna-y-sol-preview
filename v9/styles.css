@@ -557,3 +557,13 @@ h3, .svc-card .svc-title { font-size: clamp(24px, .8vw + 18px, 32px); line-heigh
   .hero .duo-actions { align-items: stretch; margin-top: 16px; gap: 10px; }
   .hero .duo-actions .btn { width: 100%; max-width: none; min-height: 54px; }
 }
+
+/* v9 seam blend (Dec 14): a feathered blur band over the join so the two photos melt together instead of meeting at a hard edge */
+.duo::before {
+  content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 50%;
+  width: clamp(56px, 9vw, 220px); transform: translateX(-50%); pointer-events: none;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 38%, #000 62%, transparent 100%);
+}
+@media (max-width: 760px) { .duo::before { width: 110px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } }
